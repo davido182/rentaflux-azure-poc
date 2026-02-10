@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rentaflux | Azure Architecture Demo</title>
+    <style>
+        :root {
+            --primary: #0078D4; /* Azure Blue */
+            --secondary: #2B3A42; /* Dark Grey */
+            --accent: #00C853; /* Success Green */
+            --bg: #F3F4F6;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--secondary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        h1 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .tagline {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin: 0.5rem 0;
+        }
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background-color: #005a9e;
+        }
+        .footer {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #aaa;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #e6f7ff;
+            color: var(--primary);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Rentaflux</h1>
+        <p class="tagline">Property Analytics Platform • Azure Edition</p>
+
+        <div class="card">
+            <div class="stat-label">Architecture Status</div>
+            <div class="stat-value" id="status">Serverless ☁️</div>
+            <div class="badge">Azure Static Web Apps + Functions + CosmosDB</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Estimated Monthly Cost</div>
+            <div class="stat-value" style="color: var(--accent);">€0.00 / mo</div>
+            <p style="font-size: 0.8rem; color: #666;">vs €457 Traditional VM Hosting</p>
+        </div>
+
+        <button class="btn" onclick="calculateROI()">Simulate ROI Calculation</button>
+
+        <p id="result" style="margin-top: 15px; font-weight: bold; color: var(--primary);"></p>
+
+        <div class="footer">
+            Designed by David Ochoa | FinOps & Cloud Architecture Demo
+        </div>
+    </div>
+
+    <script>
+        function calculateROI() {
+            const resultElement = document.getElementById('result');
+            resultElement.innerText = "Connecting to Azure Function...";
+            
+            // Simulación de llamada a API (para el demo visual)
+            setTimeout(() => {
+                const simulatedROI = (Math.random() * (12 - 5) + 5).toFixed(2);
+                resultElement.innerText = `✅ API Response: Property ROI is ${simulatedROI}%`;
+            }, 1500);
+        }
+    </script>
+
+</body>
+</html>
